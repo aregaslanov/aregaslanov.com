@@ -51,7 +51,7 @@
         </div>
         <ul class="stats">
           <li><strong>10+</strong><span>Years experience</span></li>
-          <li><strong>13</strong><span>Countries</span></li>
+          <li><strong>15</strong><span>Countries</span></li>
           <li><strong>€10m+</strong><span>Recurring revenue added through pricing</span></li>
         </ul>
       </div>
@@ -91,13 +91,14 @@
     <div class="wrap">
       <div class="section-head reveal">
         <h2>Experience</h2>
-        <p>Marketplaces and strategy consulting, across 13 countries.</p>
+        <p>Marketplaces and strategy consulting, across 15 countries.</p>
       </div>
       <div class="timeline">
         <article class="job reveal">
           <time>2023 – now</time>
           <div>
             <h3>AVIV Group · Immowelt</h3>
+            <p class="org">European property marketplaces: Immowelt, SeLoger, Immoweb</p>
             <p class="role">Director of Revenue Operations</p>
             <p>Pricing, sales model and planning for a nine-figure-revenue property marketplace.</p>
           </div>
@@ -106,26 +107,57 @@
           <time>2021 – 2023</time>
           <div>
             <h3>OLX Autos</h3>
+            <p class="org">Car transactions across eight markets, $1bn-scale GMV</p>
             <p class="role">Director, Product Operations &amp; Transformation</p>
-            <p>Chief of Staff to the Global CEO. Eight markets, $1bn-scale GMV.</p>
+            <p class="role">Strategy Lead &amp; Chief of Staff to the Global CEO</p>
+            <p>Set strategy and five-year plans with country leaders, and cut launch time-to-market by ~40%.</p>
           </div>
         </article>
         <article class="job reveal">
           <time>2020 – 2021</time>
           <div>
             <h3>letgo</h3>
+            <p class="org">Joint 2nd-largest horizontal marketplace in the US</p>
             <p class="role">Senior Head of Strategy &amp; Planning</p>
-            <p>Built otoplus, now Turkey's largest car transaction business.</p>
+            <p>Completed the sale of the US business to OfferUp, and built otoplus in Turkey to ~$10m monthly revenue.</p>
           </div>
         </article>
         <article class="job reveal">
           <time>2016 – 2020</time>
           <div>
             <h3>PwC · Strategy&amp;</h3>
-            <p class="role">Senior Consultant, London</p>
+            <p class="org">Strategy consulting, London</p>
+            <p class="role">Senior Consultant</p>
             <p>Growth strategy, operating models, M&amp;A and carve-outs.</p>
+            <ul class="tags" aria-label="Industries">
+              <li>Asset management</li><li>Oil &amp; gas</li><li>Healthcare</li><li>Automotive</li><li>Consumer goods</li><li>Banking</li>
+            </ul>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK MAP -->
+  <section id="map" class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Where I've worked</h2>
+        <p>Fifteen countries, four companies. Hover or tap a pin.</p>
+      </div>
+      <div class="map-card reveal">
+        <div class="map-stage">
+          <div class="map-scroll" id="mapScroll">
+            <div class="map-wrap" id="mapWrap"></div>
+          </div>
+          <div class="map-tip" id="mapTip" role="status" aria-live="polite" hidden></div>
+        </div>
+        <ul class="map-legend" id="mapLegend">
+          <li data-co="aviv"><span class="dot"></span><div><strong>AVIV Group · Immowelt</strong><small>Germany, France, Belgium, Spain</small></div></li>
+          <li data-co="olx"><span class="dot"></span><div><strong>OLX Autos</strong><small>Turkey, Poland, India, Indonesia, Mexico, Colombia, Chile, Argentina</small></div></li>
+          <li data-co="letgo"><span class="dot"></span><div><strong>letgo</strong><small>United States, Turkey</small></div></li>
+          <li data-co="pwc"><span class="dot"></span><div><strong>PwC · Strategy&amp;</strong><small>United Kingdom, UAE</small></div></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -203,6 +235,83 @@
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Work map
+  (function () {
+    const H = 423, W = 1000;
+    const CO = {
+      aviv:  { name: 'AVIV Group · Immowelt' },
+      olx:   { name: 'OLX Autos' },
+      letgo: { name: 'letgo' },
+      pwc:   { name: 'PwC · Strategy&' }
+    };
+    const P = [
+      { iso: '276', at: [532.1, 75.9],  country: 'Germany',        co: 'aviv',  text: 'Revenue Operations and commercial strategy, 2023 – now' },
+      { iso: '250', at: [505.8, 87.3],  country: 'France',         co: 'aviv',  text: 'SeLoger, part of AVIV Group' },
+      { iso: '056', at: [510.5, 81.1],  country: 'Belgium',        co: 'aviv',  text: 'Immoweb, part of AVIV Group' },
+      { iso: '724', at: [505.5, 110.9], country: 'Spain',          co: 'aviv',  text: 'Home base in Barcelona' },
+      { iso: '840', at: [311.0, 113.1], country: 'United States',  co: 'letgo', text: 'US marketplace, through its sale to OfferUp' },
+      { iso: '792', at: [573.9, 112.2], country: 'Turkey',         co: 'letgo', text: 'Built otoplus to ~$10m monthly revenue. Also an OLX Autos market' },
+      { iso: '616', at: [550.4, 76.8],  country: 'Poland',         co: 'olx',   text: 'One of eight OLX Autos markets' },
+      { iso: '356', at: [705.8, 151.9], country: 'India',          co: 'olx',   text: 'One of eight OLX Autos markets' },
+      { iso: '360', at: [796.3, 264.3], country: 'Indonesia',      co: 'olx',   text: 'One of eight OLX Autos markets' },
+      { iso: '484', at: [229.5, 181.9], country: 'Mexico',         co: 'olx',   text: 'One of eight OLX Autos markets' },
+      { iso: '170', at: [294.5, 229.3], country: 'Colombia',       co: 'olx',   text: 'One of eight OLX Autos markets' },
+      { iso: '152', at: [314.2, 352.3], country: 'Chile',          co: 'olx',   text: 'One of eight OLX Autos markets' },
+      { iso: '032', at: [347.1, 356.0], country: 'Argentina',      co: 'olx',   text: 'One of eight OLX Autos markets' },
+      { iso: '826', at: [499.7, 79.1],  country: 'United Kingdom', co: 'pwc',   text: 'Strategy consulting in London, 2016 – 2020' },
+      { iso: '784', at: [646.8, 165.6], country: 'UAE',            co: 'pwc',   text: 'Oil & gas work in Abu Dhabi' }
+    ];
+    const wrap = document.getElementById('mapWrap');
+    const tip = document.getElementById('mapTip');
+    const legend = document.getElementById('mapLegend');
+    const NS = 'http://www.w3.org/2000/svg';
+
+    function show(p) {
+      tip.innerHTML = '<span class="tip-co tip-' + p.co + '">' + CO[p.co].name + '</span><strong>' + p.country + '</strong><span>' + p.text + '</span>';
+      tip.style.left = (p.at[0] / W * 100) + '%';
+      tip.style.top = (p.at[1] / H * 100) + '%';
+      tip.classList.toggle('flip', p.at[0] > W * 0.72);
+      tip.hidden = false;
+      wrap.querySelectorAll('.active').forEach((e) => e.classList.remove('active'));
+      wrap.querySelectorAll('[data-iso="' + p.iso + '"]').forEach((e) => e.classList.add('active'));
+    }
+    function hide() { tip.hidden = true; wrap.querySelectorAll('.active').forEach((e) => e.classList.remove('active')); }
+    function focusCo(co) { wrap.dataset.focus = co || ''; legend.querySelectorAll('li').forEach((li) => li.classList.toggle('on', li.dataset.co === co)); }
+
+    fetch('worldmap.svg').then((r) => r.text()).then((txt) => {
+      wrap.insertAdjacentHTML('afterbegin', txt);
+      const svg = wrap.querySelector('svg');
+      const pins = svg.querySelector('.pins');
+      P.forEach((p) => {
+        svg.querySelectorAll('.c[data-iso="' + p.iso + '"]').forEach((c) => {
+          c.classList.add('co-' + p.co);
+          c.addEventListener('mouseenter', () => show(p));
+          c.addEventListener('click', () => show(p));
+        });
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', 'pin co-' + p.co);
+        g.setAttribute('data-iso', p.iso);
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', p.country + ': ' + CO[p.co].name + '. ' + p.text);
+        g.setAttribute('transform', 'translate(' + p.at[0] + ' ' + p.at[1] + ')');
+        g.innerHTML = '<circle class="pulse" r="7"/><circle class="hit" r="14"/><circle class="dot" r="5.5"/>';
+        ['mouseenter', 'focus', 'click'].forEach((ev) => g.addEventListener(ev, (e) => { e.stopPropagation(); show(p); }));
+        pins.appendChild(g);
+      });
+      svg.addEventListener('mouseleave', hide);
+      const sc = document.getElementById('mapScroll');
+      if (sc.scrollWidth > sc.clientWidth) sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) * 0.5;
+      document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) hide(); });
+    }).catch(() => wrap.classList.add('no-map'));
+
+    legend.querySelectorAll('li').forEach((li) => {
+      li.addEventListener('mouseenter', () => focusCo(li.dataset.co));
+      li.addEventListener('mouseleave', () => focusCo(''));
+      li.addEventListener('click', () => focusCo(wrap.dataset.focus === li.dataset.co ? '' : li.dataset.co));
+    });
+  })();
 </script>
 </body>
 </html>

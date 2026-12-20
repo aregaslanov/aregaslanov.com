@@ -187,6 +187,10 @@ h1 {
 .cta-band h2 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 600; letter-spacing: -.01em; margin: .6rem 0 .5rem; line-height: 1.05; }
 .cta-band p { margin: 0; color: var(--sage); max-width: 40ch; font-size: 1.08rem; }
 
+.contact-simple { margin-bottom: 0; }
+.contact-simple .btn { margin-top: 1.75rem; }
+#advisory { padding-bottom: 0; }
+
 /* Footer */
 .footer { padding: 2rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
 .footer-inner { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 1.5rem; }

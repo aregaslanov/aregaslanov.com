@@ -109,7 +109,7 @@ h1 {
   box-shadow: var(--shadow);
   display: grid; place-items: center;
 }
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 40%; display: block; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 47% 40%; display: block; }
 .monogram { font-family: var(--serif); font-size: clamp(6rem, 14vw, 10rem); font-weight: 500; letter-spacing: -.02em; color: rgba(251,248,240,.95); text-shadow: 0 10px 40px rgba(49,63,29,.25); }
 
 .float-card {
